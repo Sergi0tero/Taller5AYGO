@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feed de Mensajes - Zero Trust</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="container">
+    <!-- Login Section -->
+    <div id="login-section" class="section">
+        <div class="card">
+            <h1>Autenticación Requerida</h1>
+            <p class="subtitle">Zero Trust Architecture - Always Verify</p>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username">Usuario:</label>
+                    <input type="text" id="username" name="username" required
+                           placeholder="admin" autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label for="password">Contraseña:</label>
+                    <input type="password" id="password" name="password" required
+                           placeholder="password" autocomplete="current-password">
+                </div>
+                <button type="submit" class="btn btn-primary">Iniciar Sesión</button>
+            </form>
+            <div id="login-error" class="error-message"></div>
+            <div class="credentials-hint">
+                <p><strong>Credenciales de prueba:</strong></p>
+                <p>Usuario: admin | Contraseña: password</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Section -->
+    <div id="app-section" class="section hidden">
+        <div class="header">
+            <h1>Feed de Mensajes</h1>
+            <div class="user-info">
+                <span id="username-display"></span>
+                <button id="logout-btn" class="btn btn-secondary">Cerrar Sesión</button>
+            </div>
+        </div>
+
+        <!-- Message Input -->
+        <div class="card">
+            <h2>Enviar Mensaje</h2>
+            <form id="message-form">
+                <div class="form-group">
+                        <textarea id="message-input" name="message"
+                                  placeholder="Escribe tu mensaje aquí..."
+                                  rows="3" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Enviar Mensaje</button>
+            </form>
+            <div id="message-error" class="error-message"></div>
+        </div>
+
+        <!-- Messages Feed -->
+        <div class="card">
+            <div class="feed-header">
+                <h2>Últimos Mensajes</h2>
+                <button id="refresh-btn" class="btn btn-secondary btn-small">Actualizar</button>
+            </div>
+            <div id="messages-container">
+                <p class="loading">Cargando mensajes...</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
